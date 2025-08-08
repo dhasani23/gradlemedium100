@@ -1,6 +1,6 @@
 package com.gradlemedium100.common.validation;
 
-import javax.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolation;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,7 +19,7 @@ public class BaseValidator implements Validator {
     /**
      * Java Bean Validation API validator
      */
-    private final javax.validation.Validator javaValidator;
+    private final jakarta.validation.Validator javaValidator;
     
     /**
      * Map of validation types to their corresponding regex patterns
@@ -31,7 +31,7 @@ public class BaseValidator implements Validator {
      *
      * @param javaValidator The Java Bean Validation API validator
      */
-    public BaseValidator(javax.validation.Validator javaValidator) {
+    public BaseValidator(jakarta.validation.Validator javaValidator) {
         this.javaValidator = javaValidator;
         this.validationTypes = new HashMap<>();
         

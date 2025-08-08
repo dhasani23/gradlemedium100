@@ -7,12 +7,14 @@ import com.gradlemedium100.common.exception.ErrorHandler;
 import com.gradlemedium100.common.exception.GlobalExceptionHandler;
 import com.gradlemedium100.common.util.CorrelationIdGenerator;
 import com.gradlemedium100.common.validation.BaseValidator;
+import com.gradlemedium100.common.validation.JakartaValidatorFactoryBean;
 import com.gradlemedium100.common.validation.Validator;
+
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.ReloadableResourceBundleMessageSource;
-import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
+import org.springframework.beans.factory.annotation.Autowired;
 
 /**
  * Spring configuration class that sets up common beans and services used throughout the application.
@@ -46,24 +48,33 @@ public class CommonConfiguration {
     }
     
     /**
-     * Creates a JSR-303 validator factory bean
-     * @return LocalValidatorFactoryBean
+     * Creates a Jakarta validation factory bean
+     * @return JakartaValidatorFactoryBean
      */
     @Bean
-    public LocalValidatorFactoryBean javaValidator() {
-        return new LocalValidatorFactoryBean();
+    public JakartaValidatorFactoryBean jakartaValidatorFactoryBean() {
+        return new JakartaValidatorFactoryBean();
+    }
+    
+    /**
+     * Creates a Jakarta validation validator bean
+     * @return jakarta.validation.Validator
+     */
+    @Bean
+    public jakarta.validation.Validator jakartaValidator() {
+        return jakartaValidatorFactoryBean().getValidator();
     }
     
     /**
      * Creates a validator bean for validating objects against their constraints.
      * This implementation uses the BaseValidator which provides common validation logic.
      *
-     * @return Validator instance
+     * @return com.gradlemedium100.common.validation.Validator instance
      */
     @Bean
-    public Validator validator() {
+    public com.gradlemedium100.common.validation.Validator appValidator() {
         // Create application validator with enhanced functionality
-        BaseValidator validator = new BaseValidator(javaValidator());
+        BaseValidator validator = new BaseValidator(jakartaValidator());
         
         // TODO: Register common validation types and patterns
         

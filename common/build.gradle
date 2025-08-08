@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
-    id 'org.springframework.boot' version '2.5.0'
-    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+    id 'org.springframework.boot' version '2.7.18'
+    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
 }
 
 description = 'Common module containing utilities, exceptions, DTOs, and shared constants'
@@ -16,8 +16,8 @@ jar {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 repositories {
@@ -26,35 +26,36 @@ repositories {
 
 dependencies {
     // Spring Boot dependencies
-    api 'org.springframework.boot:spring-boot-starter:2.5.0'
-    api 'org.springframework.boot:spring-boot-starter-validation:2.5.0'
-    api 'org.springframework.boot:spring-boot-starter-logging:2.5.0'
+    api 'org.springframework.boot:spring-boot-starter:2.7.18'
+    api 'org.springframework.boot:spring-boot-starter-validation:2.7.18'
+    api 'org.springframework.boot:spring-boot-starter-logging:2.7.18'
     
     // Added Spring Web for HTTP classes and REST annotations
-    api 'org.springframework.boot:spring-boot-starter-web:2.5.0'
+    api 'org.springframework.boot:spring-boot-starter-web:2.7.18'
     
     // Added Spring Data for Pagination support
-    api 'org.springframework.boot:spring-boot-starter-data-jpa:2.5.0'
+    api 'org.springframework.boot:spring-boot-starter-data-jpa:2.7.18'
     
-    // Jackson for JSON processing
-    api 'com.fasterxml.jackson.core:jackson-databind:2.12.3'
-    api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.12.3' // Added Java 8 DateTime support
+    // Jackson for JSON processing - Updated to 2.19.0
+    api 'com.fasterxml.jackson.core:jackson-databind:2.19.0'
+    api 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.19.0' // Added Java 8 DateTime support
     
-    // Validation
-    api 'javax.validation:validation-api:2.0.1.Final'
+    // Jakarta Validation - explicit dependency
+    api 'jakarta.validation:jakarta.validation-api:3.0.2'
+    api 'org.hibernate.validator:hibernate-validator:7.0.5.Final'
     
     // Apache Commons
     api 'org.apache.commons:commons-lang3:3.12.0'
     
     // Logging
-    api 'org.slf4j:slf4j-api:1.7.30'
-    api 'ch.qos.logback:logback-classic:1.2.3'
+    api 'org.slf4j:slf4j-api:1.7.36'
+    api 'ch.qos.logback:logback-classic:1.2.11'
     
     // Test dependencies
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.junit.jupiter:junit-jupiter-api'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
-    testImplementation 'org.mockito:mockito-junit-jupiter:3.11.2' // Added Mockito with JUnit 5 support
+    testImplementation 'org.mockito:mockito-junit-jupiter:4.5.1' // Updated Mockito
 }
 
 test {
